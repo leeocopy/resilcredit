@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #071222;
+  --foreground: #FFFFFF;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-bg: #071222;
+  --color-brand-black: #040B16;
+  --color-brand-card: #142D4E;
+  --color-brand-accent: #F28C28;
+  --color-brand-stone: #E8EEF5;
+  --color-brand-sage: #FF9F3F;
+  --color-brand-border: rgba(242, 140, 40, 0.24);
+  --color-brand-text: #FFFFFF;
+  --color-brand-text-secondary: rgba(232, 238, 245, 0.86);
+  --color-brand-text-muted: rgba(232, 238, 245, 0.62);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Premium background grid & radial gradients */
+.bg-grid-subtle {
+  background-image: linear-gradient(to right, rgba(242, 140, 40, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(242, 140, 40, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle 600px at 50% 200px, rgba(242, 140, 40, 0.09), transparent 80%);
+}
+
+.bg-radial-glow-section {
+  background: radial-gradient(circle 400px at 50% 50%, rgba(242, 140, 40, 0.06), transparent 80%);
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: rgba(242, 140, 40, 0.28);
+  color: #FFFFFF;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071222;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 140, 40, 0.32);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 140, 40, 0.55);
+}
+
+/* TryClico-style Hero Marquee & Sparkle Animations */
+@keyframes clico-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.clico-rail-track {
+  display: flex;
+  width: max-content;
+  animation: clico-marquee 28s linear infinite;
+}
+
+.clico-rail-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes clico-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.clico-float {
+  animation: clico-float 4s ease-in-out infinite;
+}
+
+.clico-checker-floor {
+  display: grid;
+  place-items: center;
+  -webkit-mask-image: radial-gradient(ellipse 53% 47% at 50% 57%, #000 15%, rgba(0, 0, 0, 0.45) 57%, transparent 91%);
+  mask-image: radial-gradient(ellipse 53% 47% at 50% 57%, #000 15%, rgba(0, 0, 0, 0.45) 57%, transparent 91%);
+}
+
+.clico-checker-floor > div {
+  width: 130%;
+  height: 114%;
+  background: repeating-conic-gradient(#e8ebef 0 25%, #ffffff 0 50%) 0 0 / clamp(40px, 5.7vw, 93px) clamp(40px, 5.7vw, 93px);
+  transform: perspective(700px) rotateX(54deg) rotate(-6deg);
+}
+
+@keyframes clico-news-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.clico-news-track {
+  display: flex;
+  width: max-content;
+  animation: clico-news-marquee 36s linear infinite;
+}
+
+.clico-news-track:hover {
+  animation-play-state: paused;
+}
