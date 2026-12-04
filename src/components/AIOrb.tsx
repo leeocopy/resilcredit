@@ -189,29 +189,29 @@ export default function AIOrb({
     let tiltX = 0;
     let tiltY = 0;
 
+    let isVisible = false;
+    let rafId = 0;
+
     const onPointerMove = (e: PointerEvent) => {
+      if (!isVisible) return;
       targetTiltX = e.clientX / window.innerWidth - 0.5;
       targetTiltY = e.clientY / window.innerHeight - 0.5;
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    let isVisible = true;
-    const io = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-    });
-    io.observe(canvas);
-
     const current = { speed: 0.35, spread: 0, ring: 0, scale: 1 };
     let rot = 0;
     let prevTime = 0;
-    let rafId = 0;
 
     const render = (nowMs: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(render);
       const now = nowMs / 1000;
       const dt = Math.min(now - prevTime, 0.05);
       prevTime = now;
-      if (!isVisible) return;
 
       const target = STATE_TARGETS[stateRef.current] || STATE_TARGETS.idle;
       const k = Math.min(1, 3 * dt);
@@ -242,7 +242,17 @@ export default function AIOrb({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    rafId = requestAnimationFrame(render);
+    const io = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible && !rafId) {
+        prevTime = performance.now() / 1000;
+        rafId = requestAnimationFrame(render);
+      } else if (!isVisible && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
+    io.observe(canvas);
 
     return () => {
       cancelAnimationFrame(rafId);

@@ -185,7 +185,7 @@ export default function DitheredFooter({
 
   return (
     <footer
-      className="overflow-hidden border-t border-white/10 bg-[#071222] text-white"
+      className="overflow-hidden border-t border-[#142D4E]/10 bg-white text-[#071222]"
       style={{ "--df-accent": accent } as CSSProperties}
     >
       <style>{STYLES}</style>
@@ -194,16 +194,25 @@ export default function DitheredFooter({
         <div className="col-span-2 md:col-span-1">
           <a
             href={brandHref}
+            onClick={(e) => {
+              if (brandHref === "#hero" || brandHref === "#top") {
+                e.preventDefault();
+                if (window.location.hash) {
+                  window.history.replaceState(null, "", window.location.pathname);
+                }
+                toTop();
+              }
+            }}
             className={`inline-flex items-center rounded-sm text-base font-semibold tracking-tight ${focus}`}
           >
             {brandLogo ?? brand}
           </a>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#142D4E]/75">
             {tagline}
           </p>
 
           <form className="mt-8 max-w-sm" onSubmit={submit}>
-            <label htmlFor="df-email" className="block text-sm font-medium text-white">
+            <label htmlFor="df-email" className="block text-sm font-medium text-[#071222]">
               {newsletterLabel}
             </label>
             <div className="mt-2.5 flex gap-2">
@@ -218,17 +227,17 @@ export default function DitheredFooter({
                   setEmail(e.target.value);
                   setState("idle");
                 }}
-                className="h-10 min-w-0 flex-1 rounded-md border border-white/20 bg-white/[0.04] px-3 text-sm text-white placeholder:text-white/35 transition-colors focus:border-[var(--df-accent)] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[var(--df-accent)] [@media(pointer:coarse)]:h-11"
+                className="h-10 min-w-0 flex-1 rounded-md border border-[#142D4E]/20 bg-[#142D4E]/[0.03] px-3 text-sm text-[#071222] placeholder:text-[#142D4E]/45 transition-colors focus:border-[var(--df-accent)] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[var(--df-accent)] [@media(pointer:coarse)]:h-11"
               />
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className={`h-10 shrink-0 rounded-md bg-[#F28C28] px-4 text-sm font-semibold text-[#071222] transition hover:brightness-110 active:scale-[0.97] disabled:opacity-60 cursor-pointer ${focus} [@media(pointer:coarse)]:h-11`}
+                className={`h-10 shrink-0 rounded-md bg-[#F28C28] px-4 text-sm font-semibold text-white transition hover:brightness-105 active:scale-[0.97] disabled:opacity-60 cursor-pointer ${focus} [@media(pointer:coarse)]:h-11`}
               >
                 {state === "sending" ? sendingLabel : subscribeLabel}
               </button>
             </div>
-            <p role="status" className="mt-2 min-h-5 text-xs text-white/65">
+            <p role="status" className="mt-2 min-h-5 text-xs text-[#142D4E]/70">
               {state === "done" && successLabel}
               {state === "error" && errorLabel}
             </p>
@@ -237,13 +246,13 @@ export default function DitheredFooter({
 
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <p className="text-sm font-semibold text-white">{col.title}</p>
+            <p className="text-sm font-semibold text-[#071222]">{col.title}</p>
             <ul className="mt-4 space-y-3 [@media(pointer:coarse)]:space-y-0">
               {col.links.map((l) => (
                 <li key={l.label}>
                   <a
                     href={l.href}
-                    className={`rounded-sm text-sm text-white/65 transition-colors hover:text-[#F28C28] ${focus} ${coarse}`}
+                    className={`rounded-sm text-sm text-[#142D4E]/75 transition-colors hover:text-[#F28C28] ${focus} ${coarse}`}
                   >
                     {l.label}
                   </a>
@@ -264,21 +273,21 @@ export default function DitheredFooter({
         <div ref={field} className="df-field">
           <div className="df-dots" />
         </div>
-        <p className="df-mark pointer-events-none absolute -bottom-[0.06em] left-3 select-none text-[clamp(4rem,16.5vw,12rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[#071222] sm:left-5">
+        <p className="df-mark pointer-events-none absolute -bottom-[0.06em] left-3 select-none text-[clamp(4rem,16.5vw,12rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[#142D4E]/70 sm:left-5">
           {brand}
         </p>
       </div>
 
       {/* Bottom Legal & Socials Bar */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 text-xs sm:text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div className="border-t border-[#142D4E]/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 text-xs sm:text-sm text-[#142D4E]/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p>{copyright}</p>
             {legal.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
-                className={`rounded-sm transition-colors hover:text-white ${focus} ${coarse}`}
+                className={`rounded-sm transition-colors hover:text-[#071222] ${focus} ${coarse}`}
               >
                 {l.label}
               </a>
@@ -286,10 +295,10 @@ export default function DitheredFooter({
             {status && (
               <a
                 href={status.href}
-                className={`inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white ${focus} ${coarse}`}
+                className={`inline-flex items-center gap-2 rounded-sm transition-colors hover:text-[#071222] ${focus} ${coarse}`}
               >
                 <span
-                  className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
                   aria-hidden="true"
                 />
                 {status.label}
@@ -302,16 +311,16 @@ export default function DitheredFooter({
                 key={s.label}
                 href={s.href}
                 aria-label={s.label}
-                className={`grid h-9 w-9 place-items-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-[#F28C28] ${focus} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
+                className={`grid h-9 w-9 place-items-center rounded-md text-[#142D4E]/75 transition-colors hover:bg-[#142D4E]/5 hover:text-[#F28C28] ${focus} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
               >
                 {s.icon}
               </a>
             ))}
-            <span className="mx-2 h-4 w-px bg-white/15" aria-hidden="true" />
+            <span className="mx-2 h-4 w-px bg-[#142D4E]/15" aria-hidden="true" />
             <button
               type="button"
               onClick={toTop}
-              className={`inline-flex items-center gap-1.5 rounded-sm px-1 text-white/75 transition-colors hover:text-[#F28C28] cursor-pointer ${focus} ${coarse}`}
+              className={`inline-flex items-center gap-1.5 rounded-sm px-1 text-[#142D4E]/80 transition-colors hover:text-[#F28C28] cursor-pointer ${focus} ${coarse}`}
             >
               {backToTopLabel}
               <svg
@@ -331,7 +340,7 @@ export default function DitheredFooter({
         </div>
         {disclaimer && (
           <div className="mx-auto max-w-6xl px-6 pb-6 sm:px-8">
-            <p className="text-[11px] text-white/45 font-light leading-relaxed">
+            <p className="text-[11px] text-[#142D4E]/55 font-light leading-relaxed">
               {disclaimer}
             </p>
           </div>

@@ -9,13 +9,11 @@ export default function Footer() {
       brand="RésilCrédit"
       brandHref="#hero"
       brandLogo={
-        <span className="inline-flex items-center bg-white px-4 py-2 rounded-2xl shadow-sm">
-          <img
-            src="/logo.png"
-            alt="RésilCrédit Logo"
-            className="h-8 w-auto object-contain"
-          />
-        </span>
+        <img
+          src="/logo.png"
+          alt="RésilCrédit Logo"
+          className="h-14 sm:h-16 w-auto object-contain"
+        />
       }
       tagline="Service d'analyse de conformité contractuelle et d'aide à la défense des consommateurs victimes d'engagements forcés ou abusifs dans le secteur de l'habitat."
       accent="#F28C28"

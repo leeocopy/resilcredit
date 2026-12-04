@@ -154,8 +154,8 @@ export default function Solutions() {
       <div className="absolute inset-x-[-20%] bottom-0 h-[70svh] bg-[radial-gradient(50%_60%_at_50%_100%,rgba(242,140,40,0.42),rgba(20,45,78,0.35)_52%,transparent_80%)]" />
 
       {/* Top Section Header inside the pinned screen (below fixed navbar) */}
-      <div className="pointer-events-none absolute inset-x-0 top-[96px] sm:top-[104px] z-10 flex flex-col items-center text-center px-6">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
+      <div className="pointer-events-none absolute inset-x-0 top-[88px] sm:top-[96px] z-10 flex flex-col items-center text-center px-6">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
           Des leviers concrets pour{" "}
           <span className="text-[#F28C28]">faire face</span>
         </h2>

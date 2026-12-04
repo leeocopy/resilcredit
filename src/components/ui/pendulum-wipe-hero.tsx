@@ -466,11 +466,7 @@ export function PendulumWipeHero({
     let last = performance.now()
     st.t0 = last
     let acc = 0
-    let visible = true
-    const io = new IntersectionObserver((es) => {
-      visible = es[0] ? es[0].isIntersecting : true
-    })
-    io.observe(el)
+    let visible = false
 
     if (st.reduced) {
       st.s.a1 = 0
@@ -478,13 +474,17 @@ export function PendulumWipeHero({
     }
 
     const frame = (now: number) => {
+      if (!visible) {
+        raf = 0
+        return
+      }
       raf = requestAnimationFrame(frame)
       const dtw = Math.min(0.05, (now - last) / 1000)
       last = now
       const w = st.w
       const h = st.h
       const f = st.fit
-      if (!w || !h || !f || !visible) return
+      if (!w || !h || !f) return
       const { L, p, charm: cs } = geo(w, h, st.reduced)
       const s = st.s
       const t = (now - st.t0) / 1000
@@ -587,7 +587,17 @@ export function PendulumWipeHero({
         ch.style.transform = "rotate(" + (-s.a2).toFixed(5) + "rad)"
       }
     }
-    raf = requestAnimationFrame(frame)
+    const io = new IntersectionObserver((es) => {
+      visible = es[0] ? es[0].isIntersecting : false
+      if (visible && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      } else if (!visible && raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+    })
+    io.observe(el)
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()

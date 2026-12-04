@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,21 +22,36 @@ if (typeof window !== "undefined") {
 export default function Home() {
   const mainRef = useRef<HTMLDivElement>(null);
 
+  // Always start from Hero (top of page) on page load / refresh
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   useGSAP(() => {
-    // Reveal animation for all sections on scroll
+    // Lightweight, snappy reveal animation for below-the-fold sections
     const sections = gsap.utils.toArray(".scroll-section");
     sections.forEach((sec: any) => {
       gsap.fromTo(
         sec,
-        { opacity: 0, y: 60 },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
-          duration: 1.2,
-          ease: "power3.out",
+          duration: 0.55,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: sec,
-            start: "top 85%", // trigger when the top of the section hits 85% of the viewport
+            start: "top 90%",
             toggleActions: "play none none none"
           }
         }
@@ -49,13 +64,13 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1 overflow-x-clip">
-        {/* Hero Section */}
-        <div className="scroll-section relative z-[10] bg-brand-bg">
+        {/* Hero Section - instant render, zero reveal delay */}
+        <div className="relative z-[10] bg-brand-bg">
           <Hero />
         </div>
 
-        {/* Intervention Section - Dark Gradient with top shadow */}
-        <div className="scroll-section relative z-[20] bg-gradient-to-b from-brand-bg to-brand-card shadow-[0_-30px_60px_rgba(0,0,0,0.8)] border-t border-brand-border/60">
+        {/* Intervention Section */}
+        <div className="scroll-section relative z-[20] bg-gradient-to-b from-brand-bg to-brand-card">
           <Intervention />
         </div>
 
@@ -80,7 +95,7 @@ export default function Home() {
         </div>
 
         {/* Form Section */}
-        <div className="scroll-section relative z-[70] bg-gradient-to-b from-brand-card to-brand-bg shadow-[0_-30px_60px_rgba(0,0,0,0.8)] border-t border-brand-border">
+        <div className="scroll-section relative z-[70] bg-gradient-to-b from-brand-card to-brand-bg">
           <FormSection />
         </div>
       </main>
